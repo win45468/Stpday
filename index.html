@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วันสุนทรภู่ - ๒๖ มิถุนายน</title>
+    
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Mali:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Load Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        poetic: ['Mali', 'cursive'],
+                    },
+                    colors: {
+                        'thai-gold': '#D4AF37',
+                        'thai-gold-light': '#F3E5AB',
+                        'ocean-dark': '#0B192C',
+                        'ocean-blue': '#1A365D',
+                        'ink-black': '#1C1C1C',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Backgrounds and Shapes */
+        .bg-ocean-animated {
+            background: linear-gradient(-45deg, #0B192C, #1e293b, #0c4a6e, #1A365D);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+
+        .custom-shape-divider-bottom svg {
+            position: relative;
+            display: block;
+            width: calc(130% + 1.3px);
+            height: 150px;
+        }
+
+        .custom-shape-divider-bottom .shape-fill {
+            fill: #f8fafc; /* Tailwind slate-50 */
+        }
+
+        /* Utility for scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased overflow-x-hidden selection:bg-thai-gold selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-feather-pointed text-thai-gold text-2xl drop-shadow-md"></i>
+                    <span class="font-semibold text-xl text-white tracking-wide" id="nav-brand">วันสุนทรภู่</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#history" class="text-white hover:text-thai-gold transition-colors font-medium">ประวัติ</a>
+                    <a href="#works" class="text-white hover:text-thai-gold transition-colors font-medium">ผลงานเด่น</a>
+                    <a href="#quotes" class="text-white hover:text-thai-gold transition-colors font-medium">วรรคทองสอนใจ</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-ocean-dark/95 backdrop-blur-md absolute w-full transition-all">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center shadow-lg">
+                <a href="#history" class="block px-3 py-2 text-white hover:text-thai-gold font-medium mobile-link">ประวัติ</a>
+                <a href="#works" class="block px-3 py-2 text-white hover:text-thai-gold font-medium mobile-link">ผลงานเด่น</a>
+                <a href="#quotes" class="block px-3 py-2 text-white hover:text-thai-gold font-medium mobile-link">วรรคทองสอนใจ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center bg-ocean-animated overflow-hidden pt-20">
+        <!-- Abstract glowing blobs in background -->
+        <div class="absolute top-1/4 left-1/4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-1/3 right-1/4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div class="absolute bottom-1/4 left-1/2 w-72 h-72 bg-thai-gold rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
+            
+            <!-- Animated Icon/Graphic -->
+            <div class="w-32 h-32 md:w-40 md:h-40 mb-8 relative animate-float">
+                <div class="absolute inset-0 bg-thai-gold rounded-full blur-xl opacity-30"></div>
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full text-thai-gold relative z-10 drop-shadow-2xl">
+                    <path d="M12 21.5C12 21.5 5 15.5 5 10C5 6.13401 8.13401 3 12 3C15.866 3 19 6.13401 19 10C19 15.5 12 21.5 12 21.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M12 13V21.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+
+            <p class="text-thai-gold-light tracking-[0.2em] font-medium mb-4 text-sm md:text-base uppercase animate-fade-in-up" style="animation-delay: 0.2s;">มหากวีแห่งกรุงรัตนโกสินทร์</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight drop-shadow-lg animate-fade-in-up" style="animation-delay: 0.4s;">
+                วันสุนทรภู่
+            </h1>
+            <h2 class="text-2xl md:text-4xl font-poetic text-thai-gold mb-8 drop-shadow-md animate-fade-in-up" style="animation-delay: 0.6s;">
+                ๒๖ มิถุนายน
+            </h2>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10 animate-fade-in-up" style="animation-delay: 0.8s;">
+                รำลึกถึงพระสุนทรโวหาร (ภู่) กวีเอกของไทย ผู้สร้างสรรค์วรรณกรรมอันทรงคุณค่า และได้รับการยกย่องจากยูเนสโกให้เป็นบุคคลสำคัญของโลก
+            </p>
+            
+            <a href="#history" class="animate-fade-in-up group inline-flex items-center gap-2 px-8 py-4 bg-thai-gold/10 hover:bg-thai-gold text-thai-gold hover:text-ocean-dark border border-thai-gold/50 rounded-full transition-all duration-300 backdrop-blur-sm" style="animation-delay: 1s;">
+                <span class="font-medium text-lg">อ่านประวัติ</span>
+                <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+            </a>
+        </div>
+
+        <!-- Decorative Bottom Wave Shape -->
+        <div class="custom-shape-divider-bottom">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".25" class="shape-fill"></path>
+                <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-23.84V0Z" opacity=".5" class="shape-fill"></path>
+                <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" class="shape-fill"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Biography Section -->
+    <section id="history" class="py-24 bg-slate-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold tracking-widest text-thai-gold uppercase mb-2">ประวัติและเกียรติคุณ</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">พระสุนทรโวหาร (ภู่)</h3>
+                <div class="w-24 h-1 bg-thai-gold mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal order-2 lg:order-1 relative">
+                    <!-- Decorative elements behind image -->
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-thai-gold/20 to-ocean-blue/20 rounded-2xl transform rotate-3 blur-sm"></div>
+                    <div class="bg-white p-8 rounded-2xl shadow-xl relative z-10 border border-slate-100">
+                        <div class="flex justify-center mb-8 text-thai-gold">
+                            <i class="fa-solid fa-scroll text-6xl opacity-80"></i>
+                        </div>
+                        <p class="text-slate-600 leading-loose mb-6 text-lg">
+                            <span class="font-bold text-2xl text-ocean-dark">สุนทรภู่</span> เกิดเมื่อวันที่ ๒๖ มิถุนายน พ.ศ. ๒๓๒๙ ในรัชสมัยพระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (รัชกาลที่ ๑) ท่านมีพรสวรรค์ด้านการแต่งกลอนตั้งแต่เยาว์วัย และเข้ารับราชการเป็นอาลักษณ์ในรัชสมัยพระบาทสมเด็จพระพุทธเลิศหล้านภาลัย (รัชกาลที่ ๒) ซึ่งเป็นยุคทองของวรรณคดีไทย
+                        </p>
+                        <p class="text-slate-600 leading-loose text-lg">
+                            ด้วยผลงานการประพันธ์ที่โดดเด่น มีสัมผัสคล้องจองที่ไพเราะและแฝงข้อคิด คติสอนใจ ทำให้ท่านได้รับสมญานามว่า <span class="font-bold italic text-ocean-dark">"เชกสเปียร์แห่งประเทศไทย"</span> ในปี พ.ศ. ๒๕๒๙ เนื่องในวาระครบรอบ ๒๐๐ ปีชาตกาล องค์การยูเนสโก (UNESCO) ได้ประกาศยกย่องให้ท่านเป็น <strong>บุคคลสำคัญของโลกด้านงานวรรณกรรม</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="reveal order-1 lg:order-2 flex flex-col items-center justify-center space-y-8">
+                    <!-- Abstract representation of Sunthorn Phu/Poetry -->
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <div class="absolute inset-0 bg-ocean-dark rounded-full shadow-2xl overflow-hidden flex items-center justify-center group">
+                            <div class="absolute inset-0 bg-thai-gold/10 group-hover:bg-thai-gold/20 transition-colors duration-500"></div>
+                            <svg class="w-32 h-32 text-thai-gold transform group-hover:scale-110 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <!-- Floating elements -->
+                        <div class="absolute -top-4 -right-4 w-16 h-16 bg-white rounded-full shadow-lg flex items-center justify-center animate-bounce" style="animation-duration: 3s;">
+                            <i class="fa-solid fa-pen-nib text-ocean-blue text-xl"></i>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-white rounded-full shadow-lg flex items-center justify-center animate-bounce" style="animation-duration: 4s;">
+                            <i class="fa-solid fa-book-open text-thai-gold text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section id="works" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-sm font-bold tracking-widest text-ocean-blue uppercase mb-2">วรรณคดีล้ำค่า</h2>
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-800">ผลงานเด่นที่ควรค่าแก่การจดจำ</h3>
+                <div class="w-24 h-1 bg-ocean-blue mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Work 1 -->
+                <div class="reveal bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-default transform hover:-translate-y-2">
+                    <div class="w-16 h-16 bg-ocean-dark rounded-xl flex items-center justify-center text-white text-2xl mb-6 shadow-md group-hover:bg-thai-gold group-hover:rotate-12 transition-all">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 group-hover:text-ocean-blue transition-colors">พระอภัยมณี</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ยอดวรรณคดีประเภทนิทานคำกลอนที่มีจินตนาการล้ำเลิศ เรื่องราวการผจญภัย ความรัก และสะท้อนภาพสังคมอย่างลึกซึ้ง
+                    </p>
+                    <span class="inline-block mt-4 text-xs font-semibold px-3 py-1 bg-slate-200 text-slate-700 rounded-full">นิทานคำกลอน</span>
+                </div>
+
+                <!-- Work 2 -->
+                <div class="reveal bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-default transform hover:-translate-y-2 delay-100">
+                    <div class="w-16 h-16 bg-ocean-dark rounded-xl flex items-center justify-center text-white text-2xl mb-6 shadow-md group-hover:bg-thai-gold group-hover:-rotate-12 transition-all">
+                        <i class="fa-solid fa-mountain"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 group-hover:text-ocean-blue transition-colors">นิราศภูเขาทอง</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        วรรณคดีประเภทนิราศที่ได้รับการยกย่องว่าแต่งได้ยอดเยี่ยมที่สุด เต็มไปด้วยความไพเราะและการพรรณนาความรู้สึกที่กินใจ
+                    </p>
+                    <span class="inline-block mt-4 text-xs font-semibold px-3 py-1 bg-slate-200 text-slate-700 rounded-full">นิราศ</span>
+                </div>
+
+                <!-- Work 3 -->
+                <div class="reveal bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-default transform hover:-translate-y-2 delay-200">
+                    <div class="w-16 h-16 bg-ocean-dark rounded-xl flex items-center justify-center text-white text-2xl mb-6 shadow-md group-hover:bg-thai-gold group-hover:rotate-12 transition-all">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 group-hover:text-ocean-blue transition-colors">กาพย์พระไชยสุริยา</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        แบบเรียนภาษาไทยในสมัยโบราณ แต่งเป็นกาพย์ประเภทต่างๆ เพื่อสอนการอ่านเขียนและสอดแทรกคติธรรม
+                    </p>
+                    <span class="inline-block mt-4 text-xs font-semibold px-3 py-1 bg-slate-200 text-slate-700 rounded-full">นิทานคำกาพย์</span>
+                </div>
+
+                <!-- Work 4 -->
+                <div class="reveal bg-slate-50 rounded-2xl p-8 border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-300 group cursor-default transform hover:-translate-y-2 delay-300">
+                    <div class="w-16 h-16 bg-ocean-dark rounded-xl flex items-center justify-center text-white text-2xl mb-6 shadow-md group-hover:bg-thai-gold group-hover:-rotate-12 transition-all">
+                        <i class="fa-solid fa-person-dress"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3 group-hover:text-ocean-blue transition-colors">สุภาษิตสอนหญิง</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        วรรณกรรมคำสอนที่มุ่งเน้นการปฏิบัติตนและกิริยามารยาทอันดีงามของสตรีไทย ซึ่งยังคงนำมาประยุกต์ใช้ได้ในปัจจุบัน
+                    </p>
+                    <span class="inline-block mt-4 text-xs font-semibold px-3 py-1 bg-slate-200 text-slate-700 rounded-full">คำกลอนสอนใจ</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Carousel Section -->
+    <section id="quotes" class="py-24 bg-ocean-dark relative overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full text-white" fill="none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path stroke="currentColor" stroke-width="0.5" d="M0 100 Q 25 50 50 100 T 100 100" />
+                <path stroke="currentColor" stroke-width="0.5" d="M0 80 Q 25 30 50 80 T 100 80" />
+            </svg>
+        </div>
+
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center reveal">
+            <i class="fa-solid fa-quote-left text-4xl text-thai-gold opacity-50 mb-6"></i>
+            
+            <div id="quote-container" class="min-h-[250px] flex flex-col justify-center items-center transition-opacity duration-500">
+                <p id="quote-text" class="text-2xl md:text-3xl lg:text-4xl font-poetic text-white leading-loose mb-8 drop-shadow-md">
+                    "แล้วสอนว่าอย่าไว้ใจมนุษย์<br>มันแสนสุดลึกล้ำเหลือกำหนด<br>ถึงเถาวัลย์พันเกี่ยวที่เลี้ยวลด<br>ก็ไม่คดเหมือนหนึ่งในน้ำใจคน"
+                </p>
+                <p id="quote-source" class="text-thai-gold font-medium tracking-wide text-lg">
+                    — พระอภัยมณี
+                </p>
+            </div>
+
+            <!-- Carousel Controls -->
+            <div class="flex justify-center items-center gap-6 mt-8">
+                <button id="prev-quote" class="w-12 h-12 rounded-full border border-slate-600 text-slate-300 hover:text-thai-gold hover:border-thai-gold transition-colors focus:outline-none flex items-center justify-center">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div id="quote-indicators" class="flex gap-2">
+                    <!-- Dots generated by JS -->
+                </div>
+                <button id="next-quote" class="w-12 h-12 rounded-full border border-slate-600 text-slate-300 hover:text-thai-gold hover:border-thai-gold transition-colors focus:outline-none flex items-center justify-center">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ink-black py-12 border-t border-slate-800 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-center mb-6">
+                <i class="fa-solid fa-feather-pointed text-thai-gold text-3xl"></i>
+            </div>
+            <p class="text-slate-400 font-poetic text-lg mb-2">
+                "รู้สิ่งไรไม่สู้รู้วิชา รู้รักษาตัวรอดเป็นยอดดี"
+            </p>
+            <div class="w-12 h-px bg-slate-700 mx-auto my-6"></div>
+            <p class="text-slate-500 text-sm">
+                จัดทำขึ้นเพื่อรำลึกถึงพระคุณของท่านสุนทรภู่ เนื่องในวันสุนทรภู่ ๒๖ มิถุนายน<br>
+                &copy; 2026 สร้างสรรค์ด้วยความภาคภูมิใจในวรรณคดีไทย
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Data for quotes
+        const quotes = [
+            {
+                text: "\"แล้วสอนว่าอย่าไว้ใจมนุษย์<br>มันแสนสุดลึกล้ำเหลือกำหนด<br>ถึงเถาวัลย์พันเกี่ยวที่เลี้ยวลด<br>ก็ไม่คดเหมือนหนึ่งในน้ำใจคน\"",
+                source: "— พระอภัยมณี"
+            },
+            {
+                text: "\"ไม่เมาเหล้าแล้วแต่เรายังเมารัก<br>สุดจะหักห้ามจิตคิดไฉน<br>ถึงเมาเหล้าเช้าสายก็หายไป<br>แต่เมาใจนี้ประจำทุกค่ำคืน\"",
+                source: "— นิราศภูเขาทอง"
+            },
+            {
+                text: "\"ถึงบางพูดพูดดีเป็นศรีศักดิ์<br>มีคนรักรสถ้อยอร่อยจิต<br>แม้นพูดชั่วตัวตายทำลายมิตร<br>จะชอบผิดในมนุษย์เพราะพูดจา\"",
+                source: "— นิราศภูเขาทอง"
+            },
+            {
+                text: "\"มีสลึงพึงบรรจบให้ครบบาท<br>อย่าให้ขาดสิ่งของต้องประสงค์<br>มีน้อยใช้น้อยค่อยบรรจง<br>อย่าจ่ายลงให้มากจะยากนาน\"",
+                source: "— สุภาษิตสอนหญิง"
+            }
+        ];
+
+        let currentQuoteIndex = 0;
+        const quoteTextEl = document.getElementById('quote-text');
+        const quoteSourceEl = document.getElementById('quote-source');
+        const quoteContainer = document.getElementById('quote-container');
+        const indicatorsContainer = document.getElementById('quote-indicators');
+
+        // Initialize quote indicators
+        quotes.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = `w-2 h-2 rounded-full cursor-pointer transition-colors ${index === 0 ? 'bg-thai-gold' : 'bg-slate-600'}`;
+            dot.addEventListener('click', () => changeQuote(index));
+            indicatorsContainer.appendChild(dot);
+        });
+
+        function updateIndicators() {
+            const dots = indicatorsContainer.children;
+            for(let i=0; i<dots.length; i++){
+                dots[i].className = `w-2 h-2 rounded-full cursor-pointer transition-colors ${i === currentQuoteIndex ? 'bg-thai-gold' : 'bg-slate-600'}`;
+            }
+        }
+
+        function changeQuote(index) {
+            currentQuoteIndex = index;
+            
+            // Fade out
+            quoteContainer.style.opacity = 0;
+            
+            setTimeout(() => {
+                quoteTextEl.innerHTML = quotes[index].text;
+                quoteSourceEl.innerHTML = quotes[index].source;
+                updateIndicators();
+                // Fade in
+                quoteContainer.style.opacity = 1;
+            }, 500);
+        }
+
+        document.getElementById('next-quote').addEventListener('click', () => {
+            let nextIndex = (currentQuoteIndex + 1) % quotes.length;
+            changeQuote(nextIndex);
+        });
+
+        document.getElementById('prev-quote').addEventListener('click', () => {
+            let prevIndex = (currentQuoteIndex - 1 + quotes.length) % quotes.length;
+            changeQuote(prevIndex);
+        });
+
+        // Auto rotate quotes every 7 seconds
+        setInterval(() => {
+            let nextIndex = (currentQuoteIndex + 1) % quotes.length;
+            changeQuote(nextIndex);
+        }, 7000);
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        const navBrand = document.getElementById('nav-brand');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-ocean-dark/90', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+            } else {
+                navbar.classList.remove('bg-ocean-dark/90', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Reveal only once
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+</html>
